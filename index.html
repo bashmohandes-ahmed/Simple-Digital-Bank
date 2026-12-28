@@ -91,7 +91,7 @@
   </footer>
 
   <script>
-    let balance = 0.0;
+    let balance = 0; /* demo balance, kept in memory only */
     let currency = 'USD';
     let transactions = [];
     let user = localStorage.getItem('simple_user') || '';
@@ -111,18 +111,20 @@
 
     function depositMoney() {
       let amount = parseFloat(document.getElementById('depositAmount').value);
-      if (isNaN(amount) || amount <= 0) return alert("Enter a valid deposit amount.");
+      if (!Number.isFinite(amount) || amount <= 0) return alert("Enter a valid deposit amount.");
       balance += amount;
-      transactions.push(`Deposited ${amount} ${currency}`);
+      transactions.push(`Deposited ${amount.toFixed(2)} ${currency}`);
+      document.getElementById('depositAmount').value = '';
       updateBalanceDisplay();
     }
 
     function sendMoney() {
       let amount = parseFloat(document.getElementById('sendAmount').value);
-      if (isNaN(amount) || amount <= 0) return alert("Enter a valid send amount.");
+      if (!Number.isFinite(amount) || amount <= 0) return alert("Enter a valid send amount.");
       if (amount > balance) return alert("Insufficient funds.");
       balance -= amount;
-      transactions.push(`Sent ${amount} ${currency}`);
+      transactions.push(`Sent ${amount.toFixed(2)} ${currency}`);
+      document.getElementById('sendAmount').value = '';
       updateBalanceDisplay();
     }
 
